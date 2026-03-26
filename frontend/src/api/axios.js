@@ -1,7 +1,8 @@
 import axios from 'axios';
 
+const PROD_API = 'https://apple-rice-mill.onrender.com/api';
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api'
+  baseURL: import.meta.env.DEV ? '/api' : (import.meta.env.VITE_API_URL || PROD_API)
 });
 
 api.interceptors.request.use((config) => {
