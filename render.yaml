@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: apple-rice-mill-api
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: GST_RATE
+        value: 5
+      - key: COMPANY_NAME
+        value: Apple Hi Tech Modern Rice Mill
+      - key: COMPANY_ADDRESS
+        value: "Ayan kollankondan junction, Rajapalayam road, Dhalavaipuram, Krishnapuram, Solaicheri, Tamil Nadu 626142"
+      - key: COMPANY_GSTIN
+        value: 33AXHPM6066C1ZM
+      - key: COMPANY_EMAIL
+        value: info@applemodernricemill.com
+      - key: COMPANY_PHONE
+        value: "+91 90473 71199"
+      - key: FRONTEND_URL
+        sync: false

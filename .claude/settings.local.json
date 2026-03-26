@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find C:Users548268projectsSamplefrontendsrc -type f \\\\\\(-name *.js -o -name *.jsx -o -name *.tsx -o -name *.ts \\\\\\))",
+      "Bash(find C:Users548268projectsSamplefrontend -type f \\\\\\(-name *.png -o -name *.jpg -o -name *.svg -o -name *.gif \\\\\\))",
+      "Bash(npx vite:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(gh auth:*)",
+      "Bash(where gh:*)",
+      "Bash(npx gh:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
