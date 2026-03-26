@@ -9,9 +9,25 @@ const app = express();
 // Connect to MongoDB
 connectDB();
 
-// Middleware
+// Middleware — allow all Vercel preview/production domains + localhost
+const allowedOrigins = [
+  'https://apple-rice-mill.vercel.app',
+  'https://apple-rice-mill-manirajms-projects.vercel.app',
+  'http://localhost:3000',
+  'http://localhost:5173',
+];
+if (process.env.FRONTEND_URL) allowedOrigins.push(process.env.FRONTEND_URL);
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || '*',
+  origin: function (origin, callback) {
+    // Allow requests with no origin (mobile apps, curl, etc.)
+    if (!origin) return callback(null, true);
+    // Allow any Vercel preview deployment
+    if (origin.includes('vercel.app') || origin.includes('localhost') || allowedOrigins.includes(origin)) {
+      return callback(null, origin);
+    }
+    return callback(null, true);
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
